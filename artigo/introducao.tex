@@ -1,0 +1,36 @@
+\section{Introdução}\label{sec:intro}
+
+A Steam, loja de jogos para computador da Valve, permite que qualquer pessoa que tenha um jogo
+publique uma avaliação sobre ele. Cada avaliação traz um texto livre e uma recomendação do tipo
+``recomendo'' ou ``não recomendo''. A proporção de avaliações positivas aparece em destaque na
+página do jogo \cite{lu2020}, e por isso as avaliações servem tanto como opinião de quem jogou
+quanto como referência para quem está pensando em comprar.
+
+Esse volume de opiniões públicas atraiu pesquisas sobre temas como jogos com inteligência
+artificial generativa \cite{bazzaz2026}, toxicidade \cite{gibrim2026} e utilidade das avaliações
+\cite{jorge2023}, cada uma com um recorte: uma tecnologia, um gênero, um idioma ou um jogo.
+
+Um recorte que não encontramos nesses trabalhos é o dos jogos AAA, termo usado para os
+lançamentos de alto orçamento das grandes publicadoras. Não existe uma definição oficial de jogo
+AAA, nem uma \textit{tag} correspondente na Steam, o que ajuda a explicar a ausência. Ainda
+assim, esses jogos têm grande peso na plataforma. Na base que usamos, os 1.527 jogos que
+classificamos como AAA são menos de 1\% dos 184.885 jogos cadastrados, mas reúnem 29,6 milhões
+de avaliações, cerca de um quarto de todas as avaliações.
+
+Neste trabalho, analisamos como os jogadores recebem os jogos AAA na Steam e o que dizem sobre
+eles nas avaliações. Partimos de uma base pública com 121,3 milhões
+de avaliações \cite{dataset} e selecionamos os jogos de 19 publicadoras: 16 das 17 listadas pelo
+VideoGamesCritic \cite{vgc2026} (a Nintendo não tem jogos na Steam) e três acrescentadas pelo
+grupo. O estudo é guiado por duas
+questões de pesquisa (QP):
+
+\begin{itemize}
+\item \textbf{QP1:} como a recepção dos jogos AAA (taxa de recomendação, horas jogadas até a
+avaliação, idioma, ano e publicadora) difere da recepção dos demais jogos da Steam?
+\item \textbf{QP2:} quais temas aparecem nas avaliações positivas e nas negativas de jogos AAA?
+\end{itemize}
+
+Duas escolhas diferenciam este trabalho dos anteriores. A primeira é o recorte em jogos AAA, com
+um critério explícito, que pode ser reproduzido. A segunda é comparar esses jogos com todo o
+restante da Steam, em vez de olhar só para eles. A base final e o código estão disponíveis para
+quem quiser repetir ou ampliar o estudo.

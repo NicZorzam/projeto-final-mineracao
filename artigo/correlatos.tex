@@ -1,0 +1,33 @@
+\section{Trabalhos Correlatos}\label{sec:correlatos}
+
+As avaliações da Steam já foram usadas com objetivos variados. Agrupamos os trabalhos lidos em
+três blocos: recepção dos jogos, trabalhos nacionais e previsão a partir das avaliações.
+
+\textbf{Recepção dos jogos.} \cite{bazzaz2026} compararam 508.192 avaliações em inglês de jogos que
+usam inteligência artificial generativa e de jogos com geração procedural de conteúdo (PCG). A
+recomendação foi de 86,3\% nos jogos com PCG e de 68,4\% nos jogos com IA, e a diferença se
+repetiu no sentimento do texto, estimado com o DistilBERT \cite{sanh2019}. \cite{byers2025}
+fizeram uma análise temática de 5.423 avaliações de 100 jogos populares que falam do tempo de
+jogo; a amostra inclui jogos AAA, mas não os separa. \cite{petrosino2022} mediram com o VADER
+\cite{hutto2014} o sentimento das avaliações de 2.467 jogos multijogador entre 2018 e 2020 e
+viram as avaliações neutras passarem de 25,7\% para 41,6\% no primeiro ano da pandemia.
+\cite{lu2020} acompanharam 85.805 avaliações de No Man's Sky por cerca de três anos e chegaram a
+55 temas com modelagem de tópicos; um deles, ``Feels Unfinished, Indie vs AAA (Quality Level)'',
+compara o jogo com o que se espera de um título AAA.
+
+\textbf{Trabalhos nacionais.} \cite{gibrim2026} caracterizaram a toxicidade em 605.938 avaliações
+em português, encontraram cerca de 1,4\% de avaliações tóxicas, mais frequentes em jogos
+competitivos, e usaram o BERTopic \cite{grootendorst2022} para descrever seus tópicos.
+\cite{jorge2023} montaram o SteamBR, com 2.789.893 avaliações em português, e previram a utilidade
+das avaliações com F1 de 0,90. \cite{ferreira2026} compararam RoBERTa, SVM e Naive Bayes na
+classificação da polaridade (F1 de 0,911, 0,864 e 0,836) e mostraram que, com classes
+desbalanceadas, a acurácia sobe enquanto o Kappa cai.
+
+\textbf{Previsão.} \cite{lei2025} combinaram o sentimento de 6,42 milhões de avaliações com dados
+de engajamento para prever picos de popularidade, com acurácia balanceada de 0,78.
+
+\textbf{Panorama.} Todos esses trabalhos usam a Steam e fazem algum recorte do universo de jogos,
+mas nenhum isola os jogos AAA. Do nosso lado, usamos os mesmos metadados (horas jogadas e
+recomendação), separamos avaliações positivas e negativas, como \cite{bazzaz2026}, e usamos o
+BERTopic, como \cite{gibrim2026}. A diferença está no recorte em jogos AAA e na comparação com
+todo o restante da Steam, numa base de 121,3 milhões de avaliações em 31 idiomas.

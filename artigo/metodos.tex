@@ -1,0 +1,98 @@
+\section{Materiais e Métodos}\label{sec:metodos}
+
+A pesquisa é quali-quantitativa, aplicada, exploratória e descritiva \cite{gil2002}: um
+levantamento sobre dados secundários, sem intervenção dos pesquisadores. A QP1 é respondida com
+estatística descritiva e testes de hipótese; a QP2 combina modelagem de tópicos com a leitura e a
+interpretação dos tópicos pelos autores.
+
+\subsection{Ambiente e sujeitos}
+
+A pesquisa ocorre na Steam. Cada avaliação traz uma recomendação binária, um texto livre e
+metadados do autor, como as horas jogadas até a avaliação \cite{steamapi}. Os sujeitos são os \NUSU{} usuários que avaliaram jogos AAA, identificados apenas por
+um \textit{hash} com chave do SteamID64 (HMAC-SHA256), que não pode ser revertido \cite{dataset}.
+Como o texto pode levar ao perfil do autor, não reproduzimos trechos que permitam identificar
+avaliadores.
+
+\subsection{Criação da base de dados}
+
+\textbf{Extração.} Usamos o \textit{Steam Reviews, Games and Tags}, publicado no Kaggle por Sergio
+Del Carpio e coletado da Steam Web API por um \textit{pipeline} aberto \cite{dataset,pipeline}. O
+autor atualiza a base todo mês; usamos a versão~1, instantâneo de 30/10/2026, com 184.885 jogos e
+121.312.346 avaliações de 2010 a 2026, em Parquet (23,3~GB compactado). Um leitor ``esparso'' lê só as
+colunas necessárias de cada Parquet, sem descompactar a base inteira.
+
+\textbf{Definição de AAA.} Não há definição oficial de jogo AAA nem \textit{tag} correspondente na
+Steam. Comparamos quatro critérios (Tabela~\ref{tab:criterios}): (C1) jogo publicado por uma das
+17 grandes publicadoras listadas pelo VideoGamesCritic \cite{vgc2026}; (C2) preço acima de um corte;
+(C3) os dois juntos; e (C4) o C1 mais Koei Tecmo, Paradox e Larian, que publicam jogos que, na
+avaliação do grupo, podem ser considerados de grande orçamento, como Nioh~2, Crusader Kings~III e
+Baldur's Gate~3. Adotamos o C4. O preço não serve, porque é o preço no momento da coleta, e não o
+de lançamento (Grand Theft Auto IV aparece a 5,99). Como o campo de publicadora tem grafias
+variadas (oito só para a Capcom), mapeamos 50 nomes para os 19 grupos; a Nintendo não tem jogos na
+Steam. Ao contrário do VideoGamesCritic, não excluímos os jogos com a \textit{tag} Indie, que é votada pela
+comunidade e marca jogos das próprias publicadoras da lista.
+
+\begin{table}[ht]
+\centering
+\caption{Jogos e avaliações selecionados por critério de AAA (\% sobre as 120.980.379 avaliações de jogos cadastrados).}\label{tab:criterios}
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+Critério & Jogos & Avaliações & \% da base & \% positivas \\
+\midrule
+C1 -- 17 publicadoras & 1.320 & 27.319.688 & 22,6 & 84,5 \\
+C2a -- preço $\geq$ 39,99 & 1.872 & 16.483.479 & 13,6 & 83,9 \\
+C3 -- C1 e preço $\geq$ 39,99 & 285 & 8.984.819 & 7,4 & 84,9 \\
+\textbf{C4 -- C1 + Koei Tecmo, Paradox e Larian} & \textbf{1.527} & \textbf{29.573.250} & \textbf{24,4} & \textbf{84,4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Tratamentos.} Mantivemos apenas as avaliações dos 1.527 jogos do C4. Substituímos por nulo
+\NFUNNY{} valores de \texttt{votes\_funny} iguais a $2^{32}-1$, um estouro de inteiro.
+Mantivemos nulos, sem imputar, os \NPTNULO{} valores ausentes de horas jogadas e os \NGONULO{} de
+jogos na biblioteca. As \NVAZIO{} avaliações com texto vazio continuam na QP1 e saem da QP2. Não
+há \texttt{review\_id} duplicado. Datas de lançamento implausíveis (antes de 1970 ou depois de
+2030) viraram nulas.
+
+\textbf{Base final.} São \textbf{29.573.250 avaliações} de \textbf{1.527 jogos}, escritas por
+\NUSU{} usuários entre \DTMIN{} e \DTMAX{}, em 31 idiomas: inglês 46,9\%, chinês simplificado
+15,4\%, russo 7,7\%, português do Brasil 5,3\% e espanhol 5,2\%. Os textos são curtos: metade tem
+até 44 caracteres. A base (Parquet, \TAMGB{}) e seu dicionário estão em \LINKDRIVE{}.
+
+\subsection{Variáveis e procedimentos}
+
+\textbf{QP1.} A variável dependente é a recomendação. As independentes são: ser AAA ou não,
+publicadora, faixa de horas jogadas até a avaliação (menos de 1~h, 1--5, 5--20, 20--50, 50--100,
+100--500 e mais de 500~h), idioma, ano, compra na Steam, jogo recebido de graça, acesso antecipado
+e Steam Deck. Os demais jogos são obtidos pela diferença entre a base completa, agregada na
+\textit{sprint}~1, e a base AAA, e incluem 331.967 avaliações de jogos sem cadastro. As diferenças
+de proporção são testadas com $\chi^2$ e medidas pelo V de Cramér \cite{cramer1946}. Como a base
+completa só está agregada em faixas de horas, as horas jogadas são comparadas pela distribuição das
+avaliações entre as faixas. Com dezenas de milhões de observações, quase toda diferença é
+significativa, por isso a interpretação se apoia no tamanho de efeito, lido pela convenção de
+\cite{cohen1988}.
+
+\textbf{QP2.} Para a modelagem de tópicos usamos um recorte menor, escolhido à mão: 149 jogos
+conhecidos do público, agrupados em 59 franquias ou jogos avulsos (por exemplo, todos os Call of
+Duty formam uma classe). Desses, 144 são das publicadoras do C4. Black Myth: Wukong, Lies of P e
+Crimson Desert Enhanced, de estúdios sem histórico no segmento, foram incluídos de propósito,
+porque o público os trata como AAA. Também entraram, sem que fosse a intenção, Death Stranding
+Director's Cut (505 Games), um jogo de outra empresa com nome parecido ao da série Monster Hunter
+(5 avaliações), três expansões de DOOM Eternal, uma demonstração e um passe gratuito de Split
+Fiction. Das 3.970.984 avaliações em inglês desses jogos, excluímos as vazias, as com até 20
+caracteres (em geral sem conteúdo, como ``good'') e as com 20 mil ou mais. Restaram 2.266.293
+positivas e 498.115 negativas, modeladas separadamente com o BERTopic \cite{grootendorst2022}:
+\textit{embeddings} do all-MiniLM-L6-v2 \cite{reimers2019}, UMAP \cite{mcinnes2018} (5 dimensões,
+15 vizinhos, distância mínima 0), HDBSCAN \cite{campello2013} (\texttt{min\_samples} = 50),
+c-TF-IDF sem \textit{stop words} do inglês e redução para 30 tópicos, incluindo o tópico $-1$, de
+avaliações não agrupadas. A avaliação é qualitativa: lemos as palavras e as avaliações
+representativas de cada tópico, demos nomes aos tópicos e os reunimos em temas.
+
+\subsection{Material e reprodutibilidade}
+
+A QP1 foi processada em Python 3.12 (pandas, PyArrow, NumPy e SciPy) num computador com Ryzen~5
+2400G e 16~GB de RAM. A QP2 rodou em GPU, com BERTopic, sentence-transformers e as versões do UMAP
+e do HDBSCAN da biblioteca cuML. Os scripts, na ordem de execução, e o \textit{notebook} da QP2
+estão em \LINKGIT{}. A execução da QP2 não fixou semente; como o UMAP é estocástico, uma nova
+execução pode gerar números um pouco diferentes, e relatamos as tabelas de tópicos salvas, que também estão no repositório.

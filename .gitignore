@@ -13,3 +13,7 @@ artigo/*.blg
 artigo/*.fdb_latexmk
 artigo/*.fls
 __pycache__/
+# QP2: embeddings e dados brutos do BERTopic
+*.npy
+codigo/qp2/data/*.parquet
+aaa_reviews_*.csv

@@ -1,0 +1,131 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,tabularx,array,xcolor}
+\sloppy
+
+% ---------------------------------------------------------------------------
+% Números da base final (preenchidos a partir de base_final/log_05.json e descricao_base.json)
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+\newcommand{\NUSU}{15.133.511}
+\newcommand{\NUSUtres}{2.486.475}
+\newcommand{\PUSUtres}{49,0\%}
+\newcommand{\DTMIN}{15/10/2010}
+\newcommand{\DTMAX}{30/10/2026}
+\newcommand{\TAMGB}{5,8~GB}
+\newcommand{\NVAZIO}{106.169}
+\newcommand{\NFUNNY}{198}
+\newcommand{\NPTNULO}{94.995}
+\newcommand{\NDUP}{nenhuma}
+\newcommand{\DESCTXT}{Os textos são curtos: metade tem até 44 caracteres e um quarto, até 12 (amostra de 20 mil por lote). Entre os usuários, 67,5\% escreveram uma única \textit{review} AAA, e o mais ativo escreveu 1.155.}
+\newcommand{\NGONULO}{635.493 (2,1\%)}
+\newcommand{\LINKGIT}{\url{https://github.com/NicZorzam/projeto-final-mineracao}}
+\newcommand{\LINKDRIVE}{\url{https://drive.google.com/drive/folders/1eko1pXDkzBBa40CgX2oKhJapxMtHER8U?usp=sharing}}
+% ---------------------------------------------------------------------------
+
+
+\title{O que os jogadores dizem sobre jogos AAA:\\ mineração de 29,6 milhões de avaliações da Steam}
+
+\author{Nicolly Zorzam Moura\inst{1}, Pedro Jorge Câmara\inst{1}}
+
+\address{Instituto de Computação -- Universidade Federal do Rio de Janeiro (UFRJ)\\
+  Rio de Janeiro -- RJ -- Brasil
+  \email{nicollyzm@ic.ufrj.br, pedrojoc@ic.ufrj.br}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AAA games, the big-budget releases of large publishers, gather about a quarter of all Steam
+reviews, but the studies we reviewed do not analyze them as a group. Using a public dataset of 121.3 million reviews, we
+selected 1,527 games from 19 publishers (29.6 million reviews) and compared their reception with
+the rest of the platform. Overall, 84.4\% of AAA reviews are positive, against 86.0\%, a negligible
+effect (Cramér's V = 0.020). The gap is concentrated among players with less than one hour of
+play (51.7\% vs.\ 67.6\%), has grown since 2023 and is smaller than the variation across
+publishers (63.4\% to 94.6\%). Topic modeling with BERTopic on 2.8 million English reviews of 149
+well-known games shows that negative reviews talk about crashes, refunds and unmet expectations,
+while positive ones are mostly fan references, such as catchphrases and characters.
+\end{abstract}
+
+\begin{resumo}
+Os jogos AAA, lançamentos de alto orçamento das grandes publicadoras, reúnem cerca de um quarto
+das avaliações da Steam, mas os trabalhos que revisamos não os analisam como grupo. A partir de uma base pública
+com 121,3 milhões de avaliações, selecionamos 1.527 jogos de 19 publicadoras (29,6 milhões de
+avaliações) e comparamos a sua recepção com a do restante da plataforma. No total, 84,4\% das
+avaliações AAA são positivas, contra 86,0\%, um efeito desprezível (V de Cramér = 0,020). A
+diferença se concentra em quem jogou menos de uma hora (51,7\% contra 67,6\%), cresce desde 2023 e
+é menor que a variação entre publicadoras (de 63,4\% a 94,6\%). A modelagem de tópicos com o
+BERTopic em 2,8 milhões de avaliações em inglês de 149 jogos conhecidos mostra que as avaliações
+negativas falam de travamentos, reembolso e expectativas frustradas, enquanto as positivas são,
+em geral, referências de fã, como bordões e personagens.
+\end{resumo}
+
+\input{introducao}
+\input{correlatos}
+\input{metodos}
+
+\section{Resultados}\label{sec:resultados}
+\input{resultados}
+
+\section{Avaliação e Discussão}\label{sec:discussao}
+
+\textbf{QP1.} A resposta curta é que ser AAA, por si só, muda pouco a recepção. A taxa geral dos
+demais jogos (86,0\%) fica próxima da relatada por \cite{bazzaz2026} para jogos com geração
+procedural (86,3\%), e a dos AAA fica só 1,6 p.p. abaixo, bem longe da queda observada nos jogos
+com IA generativa (68,4\%). O que distingue os AAA é onde a perda acontece. Ela se concentra na
+primeira hora de jogo, e a QP2 ajuda a entender por quê: os maiores tópicos negativos falam de
+jogos que travam ou não abrem e de pedidos de reembolso. A Steam reembolsa jogos com menos de duas
+horas de uso, comprados há até 14 dias \cite{steamrefund}, e é justamente nesse intervalo que a
+diferença aparece. A expectativa também conta: avaliações que comparam o jogo com títulos
+anteriores da franquia, ou que o chamam de superestimado, lembram o tema ``Indie vs AAA (Quality
+Level)'' encontrado por \cite{lu2020}. Essa leitura é compatível com os dados, mas o estudo é
+observacional e não mostra causa: não sabemos, por exemplo, quantos desses avaliadores pediram
+reembolso. Do mesmo modo, a queda relativa dos AAA desde
+2023 é clara nos dados, mas a base não traz informação que permita explicá-la.
+
+O resultado mais forte da QP1 é a variação entre publicadoras, cinco vezes maior que a diferença
+entre AAA e demais jogos. Para estudos que tratam os AAA como um bloco, como a amostra de
+\cite{byers2025}, isso significa que a composição do grupo pode pesar mais do que o rótulo.
+
+\textbf{QP2.} As avaliações negativas apontam problemas concretos (funcionamento, preço e
+expectativa), enquanto as positivas falam como fã, com bordões e personagens que só fazem sentido
+para quem jogou. Uma parte menor das negativas trata de assuntos externos à experiência de jogo,
+como críticas à representação de gênero e sexualidade, política e conduta das empresas. Esse
+padrão lembra o fenômeno conhecido como \textit{review bombing}, em que muitos usuários avaliam mal
+um jogo em protesto, mas, no nosso recorte, ele reúne só 2.931 avaliações.
+
+\textbf{Limitações.} O critério de AAA é uma escolha: combina uma lista externa com três
+publicadoras acrescentadas pelo grupo, não inclui a Nintendo, ausente da Steam, e deixa de fora
+empresas como Valve e Krafton. Na QP2, os 149 jogos foram escolhidos à mão e incluem itens que
+entraram sem intenção (Seção~\ref{sec:metodos}); cerca de 95\% das avaliações caíram no tópico
+$-1$ ou num tópico genérico, de modo que os temas descrevem os assuntos mais recorrentes, e não
+todo o conteúdo; a execução não fixou semente; e, como o idioma é escolhido pelo autor, cerca de
+18\% a 21\% dos tópicos específicos são de textos em outras línguas.
+
+\section{Conclusão}\label{sec:conclusao}
+
+Neste trabalho, comparamos a recepção de 1.527 jogos AAA com a do restante da Steam e analisamos o
+que os jogadores escrevem sobre eles. No geral, os AAA são recomendados quase tanto quanto os demais jogos: a diferença é desprezível no total, mas se concentra em quem joga menos de
+uma hora, cresce desde 2023 e é menor que a variação entre publicadoras. Nas avaliações negativas,
+os jogadores falam de travamentos, reembolso e expectativas frustradas; nas positivas, escrevem
+como fãs. A base final, com 29,6 milhões de avaliações, e o código estão disponíveis para quem
+quiser repetir ou ampliar o estudo.
+
+Como trabalhos futuros, propomos comparar o sentimento do texto com a recomendação declarada,
+como em \cite{bazzaz2026}; agrupar os 15,1 milhões de avaliadores pelo histórico de avaliações;
+e repetir a QP2 com todos os jogos AAA, em português do Brasil e com semente fixa.
+
+\section*{Agradecimentos}
+
+Agradecemos ao Prof. Silas Lima Filho pelas orientações ao longo da disciplina e a Sergio Del Carpio
+por disponibilizar publicamente a base de dados usada neste trabalho.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
