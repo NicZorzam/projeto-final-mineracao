@@ -1,15 +1,14 @@
 \section{Materiais e Métodos}\label{sec:metodos}
 
-A pesquisa é quali-quantitativa, aplicada, exploratória e descritiva \cite{gil2002}: um
-levantamento sobre dados secundários, sem intervenção dos pesquisadores. A QP1 é respondida com
+O propósito é entender como os jogadores recebem os jogos AAA na Steam e o que escrevem sobre eles, guiado pelas QP1 e QP2 (Seção~\ref{sec:intro}). A pesquisa é quali-quantitativa, aplicada, exploratória e descritiva \cite{gil2002}: um levantamento sobre dados secundários, sem intervenção dos pesquisadores. A QP1 é respondida com
 estatística descritiva e testes de hipótese; a QP2 combina modelagem de tópicos com a leitura e a
 interpretação dos tópicos pelos autores.
 
 \subsection{Ambiente e sujeitos}
 
 A pesquisa ocorre na Steam. Cada avaliação traz uma recomendação binária, um texto livre e
-metadados do autor, como as horas jogadas até a avaliação \cite{steamapi}. Os sujeitos são os \NUSU{} usuários que avaliaram jogos AAA, identificados apenas por
-um \textit{hash} com chave do SteamID64 (HMAC-SHA256), que não pode ser revertido \cite{dataset}.
+metadados do autor, como as horas jogadas até a avaliação \cite{steamapi}. Escolhemos a plataforma porque as avaliações são públicas, a recomendação funciona como rótulo declarado pelo próprio autor e ela é a fonte dos trabalhos correlatos. Os sujeitos são os \NUSU{} usuários que avaliaram jogos AAA, identificados apenas por
+um \textit{hash} com chave do SteamID64 (HMAC-SHA256), que não pode ser revertido \cite{dataset}. Pelo número de avaliações AAA, 67,5\% escreveram uma única avaliação, e o mais ativo, 1.155.
 Como o texto pode levar ao perfil do autor, não reproduzimos trechos que permitam identificar
 avaliadores.
 
@@ -18,8 +17,7 @@ avaliadores.
 \textbf{Extração.} Usamos o \textit{Steam Reviews, Games and Tags}, publicado no Kaggle por Sergio
 Del Carpio e coletado da Steam Web API por um \textit{pipeline} aberto \cite{dataset,pipeline}. O
 autor atualiza a base todo mês; usamos a versão~1, instantâneo de 30/10/2026, com 184.885 jogos e
-121.312.346 avaliações de 2010 a 2026, em Parquet (23,3~GB compactado). Um leitor ``esparso'' lê só as
-colunas necessárias de cada Parquet, sem descompactar a base inteira.
+121.312.346 avaliações de 2010 a 2026, em Parquet (23,3~GB compactado).
 
 \textbf{Definição de AAA.} Não há definição oficial de jogo AAA nem \textit{tag} correspondente na
 Steam. Comparamos quatro critérios (Tabela~\ref{tab:criterios}): (C1) jogo publicado por uma das
@@ -49,11 +47,10 @@ C3 -- C1 e preço $\geq$ 39,99 & 285 & 8.984.819 & 7,4 & 84,9 \\
 \end{table}
 
 \textbf{Tratamentos.} Mantivemos apenas as avaliações dos 1.527 jogos do C4. Substituímos por nulo
-\NFUNNY{} valores de \texttt{votes\_funny} iguais a $2^{32}-1$, um estouro de inteiro.
-Mantivemos nulos, sem imputar, os \NPTNULO{} valores ausentes de horas jogadas e os \NGONULO{} de
+\NFUNNY{} valores de \texttt{votes\_funny} iguais a $2^{32}-1$, um estouro de inteiro que distorceria médias.
+Mantivemos nulos, para não criar valores artificiais, os \NPTNULO{} valores ausentes de horas jogadas e os \NGONULO{} de
 jogos na biblioteca. As \NVAZIO{} avaliações com texto vazio continuam na QP1 e saem da QP2. Não
-há \texttt{review\_id} duplicado. Datas de lançamento implausíveis (antes de 1970 ou depois de
-2030) viraram nulas.
+há \texttt{review\_id} duplicado.
 
 \textbf{Base final.} São \textbf{29.573.250 avaliações} de \textbf{1.527 jogos}, escritas por
 \NUSU{} usuários entre \DTMIN{} e \DTMAX{}, em 31 idiomas: inglês 46,9\%, chinês simplificado
@@ -73,7 +70,7 @@ avaliações entre as faixas. Com dezenas de milhões de observações, quase to
 significativa, por isso a interpretação se apoia no tamanho de efeito, lido pela convenção de
 \cite{cohen1988}.
 
-\textbf{QP2.} Para a modelagem de tópicos usamos um recorte menor, escolhido à mão: 149 jogos
+\textbf{QP2.} O objeto de análise é o texto, separado pela recomendação e associado à franquia do jogo. Para a modelagem de tópicos usamos um recorte menor, escolhido à mão: 149 jogos
 conhecidos do público, agrupados em 59 franquias ou jogos avulsos (por exemplo, todos os Call of
 Duty formam uma classe). Desses, 144 são das publicadoras do C4. Black Myth: Wukong, Lies of P e
 Crimson Desert Enhanced, de estúdios sem histórico no segmento, foram incluídos de propósito,
@@ -91,8 +88,6 @@ representativas de cada tópico, demos nomes aos tópicos e os reunimos em temas
 
 \subsection{Material e reprodutibilidade}
 
-A QP1 foi processada em Python 3.12 (pandas, PyArrow, NumPy e SciPy) num computador com Ryzen~5
-2400G e 16~GB de RAM. A QP2 rodou em GPU, com BERTopic, sentence-transformers e as versões do UMAP
-e do HDBSCAN da biblioteca cuML. Os scripts, na ordem de execução, e o \textit{notebook} da QP2
+A base foi processada em Python 3.12.10, com pandas 3.1.1, PyArrow 26.0.1 e NumPy 2.5.5, num computador com Ryzen~5 2400G e 16~GB de RAM; os testes e as figuras da QP1 usam SciPy 1.18.1 e Matplotlib 3.11.2. A QP2 rodou em GPU NVIDIA, em Python 3.12.16, com BERTopic 0.17.4, sentence-transformers 6.3.0, PyTorch 2.13.0 e o UMAP e o HDBSCAN da biblioteca cuML 26.06. Os scripts, na ordem de execução, e o \textit{notebook} da QP2
 estão em \LINKGIT{}. A execução da QP2 não fixou semente; como o UMAP é estocástico, uma nova
 execução pode gerar números um pouco diferentes, e relatamos as tabelas de tópicos salvas, que também estão no repositório.

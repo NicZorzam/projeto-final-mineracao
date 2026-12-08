@@ -3,7 +3,7 @@
 Projeto final de **Mineração de Dados 2026.2** (IC/UFRJ, Prof. Silas Lima Filho).
 Grupo: Nicolly Zorzam Moura (DRE 121037550) e Pedro Jorge Câmara (DRE 126068409).
 
-- **Artigo (PDF):** [`artigo/artigo.pdf`](artigo/artigo.pdf) — fonte LaTeX (modelo SBC) na mesma pasta
+- **Artigo (PDF):** [`artigo/artigo.pdf`](artigo/artigo.pdf) — fonte LaTeX (modelo SBC) na mesma pasta e projeto do Overleaf compactado em [`artigo/artigo_overleaf.zip`](artigo/artigo_overleaf.zip)
 - **Apresentação final (PDF):** [`apresentacoes/Sprint4_Resultados.pdf`](apresentacoes/Sprint4_Resultados.pdf)
 - **Base final (Parquet, 5,8 GB):** [Google Drive](https://drive.google.com/drive/folders/1eko1pXDkzBBa40CgX2oKhJapxMtHER8U?usp=sharing)
 
